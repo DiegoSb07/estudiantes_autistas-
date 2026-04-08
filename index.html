@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barreras de Estudiantes Autistas en la Universidad</title>
+    <style>
+        /* =========================================
+           VARIABLES Y RESET (Mobile First)
+           ========================================= */
+        :root {
+            /* Paleta científica y accesible solicitada */
+            --color-primario: #2C3E50;
+            /* Azul pizarra oscuro (Textos y fondo base) */
+            --color-secundario: #16A085;
+            /* Verde esmeralda (Acento principal e íconos) */
+            --color-terciario: #E67E22;
+            /* Naranja (Acento secundario, líneas y detalles) */
+            /* Tipografía limpia */
+            --fuente-principal: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--fuente-principal);
+            background-color: #F4F7F6;
+            /* Fondo ligeramente grisáceo para no fatigar la vista */
+            color: var(--color-primario);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+           HEADER
+           ========================================= */
+        .header {
+            background-color: var(--color-primario);
+            color: #ffffff;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           CONTENEDOR PRINCIPAL Y LISTA
+           ========================================= */
+        .infografia-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .lista-interactive {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            /* Espaciado generoso para el ritmo visual */
+        }
+
+        .item-lista {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.08);
+            /* 
+               REGLA RESPONSIVE PARA TOUCH TARGETS:
+               En móviles, el padding interno (1.5rem) junto con el contenido
+               garantiza un área táctil muy superior a los 48px recomendados.
+            */
+            transition: all 0.4s ease-in-out;
+            cursor: default;
+        }
+
+        .item-lista:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.15);
+        }
+
+        /* =========================================
+           EFECTO #18: DESPLAZAMIENTO/ROTACIÓN DEL ÍCONO
+           ========================================= */
+        .contenedor-icono {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            /* Evita que el contenedor se encoja */
+            margin-right: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            /* Oculta lo que sobresale al rotar */
+        }
+
+        /* Semicírculo inicial (Fondo estático - Mitad superior) */
+        .contenedor-icono::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background-color: var(--color-secundario);
+            border-radius: 100px 100px 0 0;
+            /* Borde redondeado solo en la parte superior */
+            z-index: 1;
+        }
+
+        /* Semicírculo que rota (Fondo dinámico - Mitad inferior) */
+        .contenedor-icono::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background-color: var(--color-terciario);
+            /* Color contrastante al pasar el mouse */
+            border-radius: 0 0 100px 100px;
+            /* Borde redondeado solo en la parte inferior */
+            transform-origin: top center;
+            /* El punto de anclaje será el centro superior */
+            transform: rotate(-180deg);
+            /* Inicialmente rotado 180 grados, quedando oculto detrás del superior */
+            /* 
+               🛠️ DIDÁCTICA: Para cambiar la velocidad de rotación 
+               del semicírculo, modifica el valor "0.6s" en la transición de abajo.
+               Un valor menor (ej. 0.3s) lo hará más brusco; mayor (ej. 1s) más lento.
+            */
+            transition: transform 0.6s ease-in-out;
+            z-index: 2;
+        }
+
+        /* Acción al hacer Hover sobre el ítem completo */
+        .item-lista:hover .contenedor-icono::after {
+            transform: rotate(0deg);
+            /* Rota de vuelta a su posición original, completando el círculo */
+        }
+
+        /* El emoji/icono debe estar por encima de los pseudoelementos */
+        .icono {
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 3;
+            filter: grayscale(100%);
+            /* Inicialmente en escala de grises para dar énfasis al color del fondo */
+            transition: all 0.4s ease-in-out;
+        }
+
+        .item-lista:hover .icono {
+            filter: grayscale(0%);
+            /* Devuelve el color al emoji al hacer hover */
+            transform: scale(1.1);
+        }
+
+        /* =========================================
+           CONTENEDOR DE TEXTO
+           ========================================= */
+        .contenedor-texto {
+            flex: 1;
+        }
+
+        .titulo-item {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--color-primario);
+            margin-bottom: 0.5rem;
+            transition: all 0.4s ease-in-out;
+            /* Preparación para la línea ondulada */
+            background-repeat: repeat-x;
+            background-position: bottom;
+            background-size: 20px 8px;
+            padding-bottom: 6px;
+            /* Espacio para que se vea la onda */
+        }
+
+        .descripcion-item {
+            font-size: 0.95rem;
+            color: #546E7A;
+            /* Un gris azulado para no saturar */
+            line-height: 1.7;
+        }
+
+        /* =========================================
+           EFECTO #24: LÍNEA DE MENÚ ONDULADA
+           ========================================= */
+        /* 
+           🛠️ DIDÁCTICA: Si deseas cambiar la línea ondulada por otra forma o color, 
+           debes reemplazar la cadena de texto que empieza con "data:image/svg+xml;base64..."
+           por el código base64 de tu nuevo SVG. Puedes convertir cualquier SVG a base64 
+           usando herramientas online gratuitas. El color de la onda (#E67E22) está 
+           implícito dentro de ese código base64.
+        */
+        .item-lista:hover .titulo-item {
+            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSI4IiB2aWV3Qm94PSIwIDAgMjAgOCI+PHBhdGggZD0iTTAgNSBxNSAtNSAxMCAwIHQxMCAwIiBzdHJva2U9IiNFNjdFMjIiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==");
+            animation: linea-ondulada-movil 1s linear infinite;
+        }
+
+        /* 
+           🛠️ DIDÁCTICA: Para cambiar la velocidad con la que la onda se mueve 
+           horizontalmente, modifica el "1s" en la animación de abajo. 
+           "0.5s" será muy rápido, "2s" será pausado.
+        */
+        @keyframes linea-ondulada-movil {
+            0% {
+                background-position: 0 bottom;
+            }
+
+            100% {
+                /* Se mueve 20px (el ancho del SVG) para crear un bucle perfecto sin saltos */
+                background-position: 20px bottom;
+            }
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        .footer {
+            background-color: var(--color-primario);
+            color: #BDC3C7;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 4px solid var(--color-terciario);
+            margin-top: 2rem;
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer a {
+            color: var(--color-secundario);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--color-terciario);
+            text-decoration: underline;
+        }
+
+        /* =========================================
+           MEDIA QUERIES (Responsive Design)
+           ========================================= */
+        /* Tablets y pantallas medianas */
+        @media (min-width: 600px) {
+            .header h1 {
+                font-size: 2.4rem;
+            }
+
+            .header p {
+                font-size: 1.15rem;
+            }
+
+            .item-lista {
+                padding: 2rem;
+            }
+
+            .titulo-item {
+                font-size: 1.35rem;
+            }
+
+            .contenedor-icono {
+                width: 70px;
+                height: 70px;
+                min-width: 70px;
+            }
+
+            .icono {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* Escritorio */
+        @media (min-width: 1024px) {
+            .infografia-container {
+                padding: 3rem 2rem;
+            }
+
+            .lista-interactive {
+                gap: 2rem;
+            }
+
+            .item-lista {
+                padding: 2rem 2.5rem;
+                align-items: center;
+                /* Centra verticalmente en desktop */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <h1>5 Barreras Principales en la Universidad</h1>
+        <p>Desaf&iacute;** que enfrentan los *********** ******** ** ** entorno educativo superior</p>
+    </header>
+    <main class="infografia-container">
+        <ol class="lista-interactive">
+            <li class="item-lista">
+                <div class="contenedor-icono"><span class="icono">❓</span></div>
+                <div class="contenedor-texto">
+                    <h2 class="titulo-item">Desconocimiento y estereotipos sobre el autismo</h2>
+                    <p class="descripcion-item">Los *********** autistas son ************** malinterpretados en la universidad debido a la falta de conocimiento sobre el autismo. Esto ****** estereotipos, dudas sobre *** capacidades y *** menor disposici&oacute;n a brindar apoyos adecuados.</p>
+                </div>
+            </li>
+            <li class="item-lista">
+                <div class="contenedor-icono"><span class="icono">🏛️</span></div>
+                <div class="contenedor-texto">
+                    <h2 class="titulo-item">Sistema universitario excluyente</h2>
+                    <p class="descripcion-item">Las ******** no solo son sociales, sino estructurales. *** entornos f&iacute;sicos, *** procesos administrativos y la ******* institucional dificultan ** acceso equitativo y ***** que la universidad sea poco inclusiva para *********** autistas.</p>
+                </div>
+            </li>
+            <li class="item-lista">
+                <div class="contenedor-icono"><span class="icono">⚖️</span></div>
+                <div class="contenedor-texto">
+                    <h2 class="titulo-item">********** ** la autogesti&oacute;n *** apoyo</h2>
+                    <p class="descripcion-item">El sistema ***** que los ******* *********** identifiquen, soliciten y defiendan *** necesidades. Este proceso implica tr&aacute;mites complejos y constantes, ** *** a&ntilde;ade una carga adicional a ** *********** acad&eacute;mica.</p>
+                </div>
+            </li>
+            <li class="item-lista">
+                <div class="contenedor-icono"><span class="icono">🥀</span></div>
+                <div class="contenedor-texto">
+                    <h2 class="titulo-item">Impacto emocional *** estigma</h2>
+                    <p class="descripcion-item">Pedir ayuda puede ******* sentimientos de verg&uuml;enza, inferioridad o miedo a ser juzgado. **** costo ********* afecta ** autoestima, la participaci&oacute;n y, ** algunos casos, la *********** ** los ******** universitarios.</p>
+                </div>
+            </li>
+            <li class="item-lista">
+                <div class="contenedor-icono"><span class="icono">🤝</span></div>
+                <div class="contenedor-texto">
+                    <h2 class="titulo-item">Resiliencia y acci&oacute;n colectiva</h2>
+                    <p class="descripcion-item">A pesar de las dificultades, ****** estudiantes desarrollan estrategias para adaptarse, perseveran en sus ******** y ********* cambios. ******* incluso crean redes de apoyo o iniciativas para ******* la inclusi&oacute;n ** la universidad.</p>
+                </div>
+            </li>
+        </ol>
+    </main>
+    <footer class="footer">
+        <p class="fuente-texto"><strong>Fuente:</strong> It&rsquo;s a symbolic violence: Autistic people&rsquo;s experiences ** discrimination at universities ** Australia &ndash; DOI: <a href="https://doi.org/10.1177/13623613231219744" target="_blank" rel="noopener noreferrer">10.1177/13623613231219744</a></p>
+        <p class="diseno-texto"><strong>Dise&ntilde;ado por:</strong> Diego Sebastian Salazar Bullon</p>
+    </footer>
+
+<div style="color: red">Prueba de Word a HTML - por favor <a href="https://wordtohtml.net/site/payment">Go PRO</a> para obtener el HTML completo.</div>
+</body>
+
+</html>
