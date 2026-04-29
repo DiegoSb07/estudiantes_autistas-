@@ -3,404 +3,1415 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infografía: Barreras Universitarias para Estudiantes Autistas</title>
+    <title>Infografía Interactiva - Trucha Arcoíris | Producción Acuícola Sostenible</title>
+    <meta name="description" content="Infografía interactiva sobre el crecimiento de trucha arcoíris en jaulas flotantes comparando métodos de alimentación ad libitum y convencional.">
+    
+    <!-- ============================================================
+         CONFIGURACIÓN DE ARCHIVOS EXTERNOS
+         ============================================================
+         Para usar archivos externos separados (modo desarrollo),
+         descomenta las siguientes líneas y comenta el bloque <style>:
+         
+         <link rel="stylesheet" href="css/styles.css">
+         
+         Asegúrate de que la carpeta 'css/' exista en la raíz del proyecto.
+         ============================================================ -->
+    
     <style>
-        /* =========================================
-           VARIABLES Y RESET (Mobile First)
-           ========================================= */
-        :root {
-            /* Paleta de colores acorde a la temática científica */
-            --color-bg: #F4F7F6;
-            --color-primary: #2C3E50; /* Color principal (Textos, íconos base) */
-            --color-secondary: #16A085; /* Color secundario/Acento (Animaciones) */
-            --color-tertiary: #E67E22; /* Color terciario (Detalles, enlaces) */
-            
-            /* Tipografía */
-            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        }
+        /* ==============================================================
+           CSS FUSIONADO - INFOGRAFÍA TRUCHA ARCOÍRIS
+           Paleta: Primary #005F73 | Secondary #0A9396 | Accent #94D2BD
+           ============================================================== */
 
-        * {
-            box-sizing: border-box;
+        /* ---- Reset y Base ---- */
+        *, *::before, *::after {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #005F73;
+            --color-secondary: #0A9396;
+            --color-accent: #94D2BD;
+            --color-light: #E9F5F0;
+            --color-dark: #023047;
+            --color-white: #FFFFFF;
+            --color-shadow: rgba(0, 95, 115, 0.15);
+            --shadow-inner: inset 0 0 60px rgba(0, 95, 115, 0.25);
+            --shadow-card: 0 8px 32px rgba(0, 95, 115, 0.12);
+            --shadow-hover: 0 16px 48px rgba(0, 95, 115, 0.2);
+            --radius: 16px;
+            --transition: all 0.3s ease-in-out;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: var(--font-main);
-            background-color: var(--color-bg);
-            color: var(--color-primary);
+            background: linear-gradient(135deg, var(--color-light) 0%, #fff 50%, var(--color-light) 100%);
+            color: var(--color-dark);
             line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            overflow-x: hidden;
         }
 
-        /* =========================================
+        /* ---- Utilidades ---- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+        }
+
+        /* ==============================================================
            HEADER
-           ========================================= */
-        .header {
+           ============================================================== */
+        .main-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+            padding: 3rem 1rem 4rem;
             text-align: center;
-            padding: 3rem 1.5rem 2rem;
-            background-color: var(--color-primary);
-            color: #ffffff;
-            border-bottom-left-radius: 2rem;
-            border-bottom-right-radius: 2rem;
-            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
         }
 
-        .header h1 {
-            font-size: 1.8rem;
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.03) 20px,
+                rgba(255,255,255,0.03) 40px
+            );
+            animation: bgSlide 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes bgSlide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(40px, 40px); }
+        }
+
+        .main-header h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
             font-weight: 700;
             margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.2);
         }
 
-        .subtitle {
-            font-size: 1rem;
+        .main-header .subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
             opacity: 0.9;
-            font-weight: 300;
-        }
-
-        /* =========================================
-           CONTENEDOR PRINCIPAL
-           ========================================= */
-        .container {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
-            padding: 0 1.5rem;
+            position: relative;
+            z-index: 1;
         }
 
-        /* =========================================
-           LISTA BASE Y ESTRUCTURA (2 Columnas)
-           ========================================= */
-        .interactive-list {
-            list-style: none;
+        .main-header .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ---- Wave Divider ---- */
+        .wave-divider {
+            position: relative;
+            height: 60px;
+            overflow: hidden;
+            margin-top: -1px;
+        }
+
+        .wave-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px;
+        }
+
+        /* ==============================================================
+           SECCIÓN PROBLEMÁTICA
+           ============================================================== */
+        .problems-section {
+            padding: 3rem 0;
+            background: var(--color-white);
+        }
+
+        .problems-section h2 {
+            text-align: center;
+            color: var(--color-primary);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 2rem;
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .problems-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, #fff 0%, var(--color-light) 100%);
+            border: 2px solid var(--color-accent);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+            cursor: help;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card);
+            border-color: var(--color-secondary);
+        }
+
+        .problem-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .problem-card h3 {
+            color: var(--color-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* ==============================================================
+           GRID DE DATOS ESTADÍSTICOS - TARJETAS INTERACTIVAS
+           ============================================================== */
+        .stats-section {
+            padding: 4rem 0;
+            background: linear-gradient(180deg, var(--color-light) 0%, #fff 100%);
+        }
+
+        .stats-section h2 {
+            text-align: center;
+            color: var(--color-primary);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .stats-section .section-desc {
+            text-align: center;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.05rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ---- Tarjeta Base ---- */
+        .stat-card {
+            background: var(--color-white);
+            border-radius: var(--radius);
+            padding: 2rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
             display: flex;
             flex-direction: column;
-            gap: 1.5rem; /* Espaciado generoso para ritmo visual */
-        }
-
-        .list-item {
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-            gap: 1.25rem;
-            
-            /* Área táctil amplia en móviles (mínimo 48px recomendado por accesibilidad) */
-            padding: 1.25rem; 
-            background: #ffffff;
-            border-radius: 1rem;
-            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.05);
-            
-            /* Preparación para transiciones suaves */
-            transition: all 0.4s ease-in-out;
-        }
-
-        .list-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 25px rgba(22, 160, 133, 0.15);
-            background-color: #ffffff;
-        }
-
-        /* =========================================
-           EFECTO PRINCIPAL: #18 Desplazamiento del Ícono
-           ========================================= */
-        .item-icon {
-            position: relative;
-            flex-shrink: 0;
-            width: 60px;
-            height: 60px;
-            display: flex;
             align-items: center;
-            justify-content: center;
+            text-align: center;
+            min-height: 280px;
         }
 
-        /* Ocultamos el número por defecto de la OL y lo usamos decorativamente */
-        .number {
-            position: absolute;
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: #ffffff;
-            z-index: 3;
-            bottom: 2px;
-            right: 2px;
-            background-color: var(--color-primary);
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        /* Efecto #15: Tarjetas de la misma altura - crecimiento hover */
+        .stat-card:hover {
+            transform: scale(1.05) translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            z-index: 10;
         }
 
-        .emoji {
-            font-size: 1.6rem;
-            position: relative;
-            z-index: 2;
-            /* Pequeña transición para darle vida al hover */
-            transition: all 0.4s ease-in-out;
-        }
-
-        .list-item:hover .emoji {
-            transform: scale(1.15);
-        }
-
-        /* --- LÓGICA DEL SEMICÍRCULO --- */
-        .circle-bg {
+        /* ---- Efecto #39: Sombra interior revela contenido oculto ---- */
+        .stat-card::before {
+            content: '';
             position: absolute;
             top: 0;
             left: 0;
-            width: 60px;
-            height: 60px;
-            /* Formamos un círculo base */
-            border-radius: 50%;
-            /* Usamos degradado lineal para "ocultar" la mitad del círculo inicialmente */
-            background: linear-gradient(to right, var(--color-secondary) 50%, transparent 50%);
-            z-index: 1;
-            
-            /* 
-            * 🛠️ CÓMO AJUSTAR LA VELOCIDAD DE ROTACIÓN:
-            * Cambia el valor '0.6s' por '1s' para una rotación más lenta, 
-            * o '0.3s' para una rotación más rápida.
-            */
-            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        /* Al hacer hover sobre el ítem completo, rotamos el degradado 180 grados */
-        .list-item:hover .circle-bg {
-            transform: rotate(180deg);
-        }
-
-
-        /* =========================================
-           BLOQUE DE TEXTO
-           ========================================= */
-        .item-content {
-            flex: 1;
-            padding-top: 0.25rem; /* Alineación visual con el ícono */
-        }
-
-        .item-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--color-primary);
-            margin-bottom: 0.5rem;
-            padding-bottom: 0.5rem;
-            position: relative;
-            transition: all 0.4s ease-in-out;
-        }
-
-        .item-desc {
-            font-size: 0.95rem;
-            color: #546E7A;
-            font-weight: 400;
-            line-height: 1.7;
-        }
-
-        /* =========================================
-           EFECTO SECUNDARIO: #24 Línea de menú ondulada
-           ========================================= */
-        .item-title::after {
-            content: "";
-            position: absolute;
+            right: 0;
             bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 8px; /* Altura de la línea ondulada */
-            
-            /* 
-            * 🛠️ DÓNDE CAMBIAR EL SVG EN BASE64:
-            * Reemplaza la cadena que está después de 'data:image/svg+xml;base64,' 
-            * por el Base64 de tu propio SVG si deseas cambiar la forma, color o grosor de la onda.
-            * El SVG actual crea una onda sutil en color #16A085 (var(--color-secondary)).
-            */
-            background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAiIHByZXNlcnZlQXNwZWN0UmF0aW89Im5vbmUiPjxwYXRoIGQ9Ik0wIDVDMjUgMCA1MCAxMCAxMDAgNUM3NSAxMCA1MCAwIDAgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTZBMDg1IiBzdHJva2Utd2lkdGg9IjIiLz48L3N2Zz4=");
-            background-repeat: repeat-x;
-            background-size: 100px 8px;
-            
-            /* Inicialmente oculto y desplazado a la izquierda */
-            background-position: -100% 0;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-inner);
             opacity: 0;
-            
-            transition: all 0.4s ease-in-out;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: 5;
         }
 
-        /* Al hacer hover, revelamos la onda y iniciamos la animación de movimiento */
-        .list-item:hover .item-title::after {
+        .stat-card:hover::before {
             opacity: 1;
-            animation: wave-move 1.5s linear infinite;
         }
 
-        /* Animación que mueve la onda horizontalmente de izquierda a derecha */
-        @keyframes wave-move {
-            0% { background-position: 0% 0; }
-            100% { background-position: 100% 0; }
+        .stat-card .card-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-accent);
+            color: var(--color-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
+        .stat-card .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s ease;
+        }
 
-        /* =========================================
-           FOOTER
-           ========================================= */
-        .footer {
-            margin-top: 4rem;
-            padding: 2rem 1.5rem;
-            background-color: var(--color-primary);
-            color: #ffffff;
+        .stat-card:hover .card-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .stat-card h3 {
+            color: var(--color-primary);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .stat-card .stat-value {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 800;
+            color: var(--color-secondary);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover .stat-value {
+            color: var(--color-primary);
+            transform: scale(1.1);
+        }
+
+        .stat-card .stat-unit {
             font-size: 0.85rem;
-            border-top-left-radius: 2rem;
-            border-top-right-radius: 2rem;
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        /* ---- Contenido Oculto (Revelado con Sombra Interior) ---- */
+        .hidden-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.5s ease, opacity 0.4s ease;
+            width: 100%;
+        }
+
+        .stat-card:hover .hidden-content {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        .comparison-bar {
+            width: 100%;
+            margin: 0.75rem 0;
+        }
+
+        .comparison-bar .bar-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #555;
+            margin-bottom: 0.3rem;
+        }
+
+        .comparison-bar .bar-track {
+            height: 12px;
+            background: #e0e0e0;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .comparison-bar .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+            transition: width 1s ease;
+            width: 0;
+        }
+
+        .stat-card:hover .bar-fill {
+            width: var(--bar-width, 70%);
+        }
+
+        .comparison-bar .bar-fill.alt {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .hidden-note {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 0.75rem;
+            padding: 0.5rem;
+            background: rgba(148, 210, 189, 0.2);
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        /* ==============================================================
+           EFECTOS DE CURSOR Y ANIMACIONES ESPECIALES
+           ============================================================== */
+
+        /* Card 1: Cursor zoom-in + pulse */
+        .stat-card.cursor-zoom {
+            cursor: zoom-in;
+        }
+
+        .stat-card.cursor-zoom:hover {
+            animation: cardPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes cardPulse {
+            0%, 100% { transform: scale(1.05) translateY(-8px); }
+            50% { transform: scale(1.08) translateY(-8px); }
+        }
+
+        /* Card 2: Cursor crosshair + shake leve */
+        .stat-card.cursor-crosshair {
+            cursor: crosshair;
+        }
+
+        .stat-card.cursor-crosshair:hover {
+            animation: cardShake 0.4s ease-in-out;
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0) scale(1.05) translateY(-8px); }
+            20% { transform: translateX(-3px) scale(1.05) translateY(-8px); }
+            40% { transform: translateX(3px) scale(1.05) translateY(-8px); }
+            60% { transform: translateX(-2px) scale(1.05) translateY(-8px); }
+            80% { transform: translateX(2px) scale(1.05) translateY(-8px); }
+        }
+
+        /* Card 3: Cursor grab + rotate icon */
+        .stat-card.cursor-grab {
+            cursor: grab;
+        }
+
+        .stat-card.cursor-grab:hover .card-icon {
+            animation: iconSpin 0.6s ease;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg) scale(1.2); }
+            100% { transform: rotate(360deg) scale(1.2); }
+        }
+
+        /* Card 4: Cursor pointer + gradient sweep */
+        .stat-card.cursor-pointer {
+            cursor: pointer;
+        }
+
+        .stat-card.cursor-pointer::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(
+                135deg,
+                transparent 40%,
+                rgba(148, 210, 189, 0.15) 50%,
+                transparent 60%
+            );
+            transition: transform 0.6s ease;
+            transform: translateX(-100%) translateY(-100%);
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .stat-card.cursor-pointer:hover::after {
+            transform: translateX(0) translateY(0);
+        }
+
+        /* ==============================================================
+           GRÁFICO DE COMPARACIÓN CENTRAL
+           ============================================================== */
+        .comparison-section {
+            padding: 4rem 0;
+            background: var(--color-white);
+        }
+
+        .comparison-section h2 {
             text-align: center;
+            color: var(--color-primary);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 2rem;
+        }
+
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .comparison-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .comparison-chart {
+            background: linear-gradient(135deg, var(--color-light) 0%, #fff 100%);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .chart-title {
+            text-align: center;
+            color: var(--color-primary);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .bar-chart {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 1.2rem;
         }
 
-        .footer a {
-            color: var(--color-tertiary);
-            text-decoration: none;
+        .bar-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .bar-item-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
             font-weight: 600;
-            transition: all 0.4s ease-in-out;
         }
 
-        .footer a:hover {
-            color: #ffffff;
-            text-decoration: underline;
+        .bar-item-header .label {
+            color: var(--color-dark);
         }
 
+        .bar-item-header .value {
+            color: var(--color-primary);
+        }
 
-        /* =========================================
-           RESPONSIVE DESIGN (Tablets y Desktop)
-           ========================================= */
+        .bar-visual {
+            height: 28px;
+            background: #e8e8e8;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+        }
 
-        /* Tablet (min 600px) */
-        @media (min-width: 600px) {
-            .header h1 {
-                font-size: 2.4rem;
-            }
-            .subtitle {
-                font-size: 1.15rem;
-            }
-            .list-item {
-                padding: 1.5rem;
-                gap: 1.5rem;
-            }
-            .item-icon {
-                width: 70px;
-                height: 70px;
-            }
-            .circle-bg {
-                width: 70px;
-                height: 70px;
-            }
-            .emoji {
-                font-size: 1.8rem;
-            }
-            .item-title {
-                font-size: 1.3rem;
+        .bar-visual-fill {
+            height: 100%;
+            border-radius: 14px;
+            background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
+            transition: width 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 0.75rem;
+            color: var(--color-primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .bar-visual-fill.primary {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+
+        .bar-visual-fill.animate {
+            width: var(--target-width);
+        }
+
+        .comparison-legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .comparison-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .summary-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-accent);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .summary-card:hover {
+            border-color: var(--color-secondary);
+            box-shadow: var(--shadow-card);
+            transform: translateX(8px);
+        }
+
+        .summary-card h4 {
+            color: var(--color-primary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .summary-card p {
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        /* ==============================================================
+           INDICADORES CLAVE (FCR / SGR / K)
+           ============================================================== */
+        .indicators-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: var(--color-white);
+        }
+
+        .indicators-section h2 {
+            text-align: center;
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .indicators-section .section-desc {
+            text-align: center;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .indicators-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .indicators-grid {
+                grid-template-columns: repeat(3, 1fr);
             }
         }
 
-        /* Desktop (min 1024px) */
-        @media (min-width: 1024px) {
-            .header {
-                padding: 4rem 2rem 3rem;
-            }
-            .header h1 {
-                font-size: 2.8rem;
-            }
-            .interactive-list {
-                gap: 2rem;
-            }
-            .list-item {
-                padding: 2rem;
-                border-radius: 1.25rem;
-            }
-            .footer {
+        .indicator-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: var(--radius);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            cursor: alias;
+        }
+
+        .indicator-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05) rotate(1deg);
+            border-color: var(--color-accent);
+        }
+
+        .indicator-card .indicator-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .indicator-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .indicator-card .indicator-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--color-accent);
+            margin: 0.5rem 0;
+        }
+
+        .indicator-card .indicator-comparison {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(0,0,0,0.15);
+            border-radius: 8px;
+        }
+
+        /* ==============================================================
+           SECCIÓN DE FLUJO (DIAGRAMA)
+           ============================================================== */
+        .flow-section {
+            padding: 4rem 0;
+            background: var(--color-light);
+        }
+
+        .flow-section h2 {
+            text-align: center;
+            color: var(--color-primary);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: 3rem;
+        }
+
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .flow-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: var(--color-white);
+            border: 2px solid var(--color-accent);
+            border-radius: var(--radius);
+            padding: 1.5rem 2rem;
+            width: 100%;
+            max-width: 320px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .flow-step:hover {
+            border-color: var(--color-secondary);
+            box-shadow: var(--shadow-card);
+            transform: scale(1.03);
+        }
+
+        .flow-step .step-number {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .flow-step h4 {
+            color: var(--color-primary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .flow-step p {
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--color-secondary);
+            margin: 0.5rem 0;
+            animation: bounceArrow 1.5s ease-in-out infinite;
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        @media (min-width: 768px) {
+            .flow-diagram {
                 flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                padding: 2rem 4rem;
-                text-align: left;
+                justify-content: center;
+                gap: 0;
+            }
+            .flow-arrow {
+                transform: rotate(-90deg);
+                margin: 0 0.5rem;
+                animation: bounceArrowH 1.5s ease-in-out infinite;
+            }
+            @keyframes bounceArrowH {
+                0%, 100% { transform: rotate(-90deg) translateY(0); }
+                50% { transform: rotate(-90deg) translateY(8px); }
+            }
+        }
+
+        /* ==============================================================
+           FOOTER
+           ============================================================== */
+        .main-footer {
+            background: var(--color-dark);
+            color: rgba(255,255,255,0.85);
+            padding: 3rem 1rem;
+        }
+
+        .footer-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-content .reference {
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid var(--color-accent);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-content .reference p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .footer-content .designer {
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--color-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* ==============================================================
+           UTILIDADES DE ANIMACIÓN
+           ============================================================== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ---- Scrollbar ---- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-secondary);
+            border-radius: 4px;
+        }
+
+        /* ==============================================================
+           RESPONSIVE AJUSTES
+           ============================================================== */
+        @media (max-width: 480px) {
+            .stat-card {
+                padding: 1.5rem 1rem;
+                min-height: 240px;
+            }
+            
+            .comparison-chart {
+                padding: 1.5rem 1rem;
+            }
+            
+            .indicator-card {
+                padding: 1.5rem 1rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <header class="header">
-        <h1>Barreras en la Educación Superior</h1>
-        <p class="subtitle">5 desafíos principales que enfrentan los estudiantes autistas en la universidad</p>
+    <!-- ================================================================
+         HEADER PRINCIPAL
+         ================================================================ -->
+    <header class="main-header">
+        <div class="container">
+            <h1>Trucha Arcoíris en Puno</h1>
+            <p class="subtitle">Comparación de métodos de alimentación: Ad Libitum vs. Convencional en la etapa de engorde</p>
+            <div class="location-badge">
+                <span>📍</span> Chucasuyo - Juli, Región Puno, Perú
+            </div>
+        </div>
     </header>
 
-    <main class="container">
-        <!-- Lista semántica con estructura de dos columnas por ítem -->
-        <ol class="interactive-list">
+    <!-- Wave Divider -->
+    <div class="wave-divider">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,0 C300,40 600,0 900,30 C1050,45 1150,20 1200,10 L1200,60 L0,60 Z" fill="#ffffff"/>
+        </svg>
+    </div>
+
+    <!-- ================================================================
+         SECCIÓN: PROBLEMÁTICA
+         ================================================================ -->
+    <section class="problems-section">
+        <div class="container">
+            <h2>¿Cuál es el problema?</h2>
+            <div class="problems-grid">
+                <article class="problem-card fade-in">
+                    <span class="icon">💧</span>
+                    <h3>Contaminación Ambiental</h3>
+                    <p>El alimento no consumido y los desechos generados causan contaminación en el agua, afectando el equilibrio del ecosistema acuático.</p>
+                </article>
+                <article class="problem-card fade-in">
+                    <span class="icon">⚖️</span>
+                    <h3>Ineficiencia en la Alimentación</h3>
+                    <p>El método tradicional manual genera distribución desigual y aumenta el desperdicio de alimento significativamente.</p>
+                </article>
+                <article class="problem-card fade-in">
+                    <span class="icon">📉</span>
+                    <h3>Dependencia de Insumos Limitados</h3>
+                    <p>Alta dependencia de la harina de pescado como fuente principal de proteína, un recurso limitado con precios variables.</p>
+                </article>
+                <article class="problem-card fade-in">
+                    <span class="icon">📋</span>
+                    <h3>Deficiencias en la Gestión</h3>
+                    <p>Muchos productores carecen de estrategias claras de manejo, impactando negativamente en la eficiencia y productividad.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN: DATOS ESTADÍSTICOS (TARJETAS INTERACTIVAS)
+         ================================================================ -->
+    <section class="stats-section">
+        <div class="container">
+            <h2>Resultados de la Investigación</h2>
+            <p class="section-desc">Campaña 2015 - Truchas alimentadas durante 90 días de engorde. <strong>Pasa el cursor</strong> sobre cada tarjeta para revelar comparativas detalladas.</p>
             
-            <li class="list-item">
-                <div class="item-icon">
-                    <span class="number">1</span>
-                    <div class="circle-bg"></div> <!-- Semicírculo animado -->
-                    <span class="emoji">🧠</span>
-                </div>
-                <div class="item-content">
-                    <h2 class="item-title">Desconocimiento y estereotipos</h2>
-                    <p class="item-desc">Los estudiantes autistas son frecuentemente malinterpretados en la universidad debido a la falta de conocimiento sobre el autismo. Esto genera estereotipos, dudas sobre sus capacidades y una menor disposición a brindar apoyos adecuados.</p>
-                </div>
-            </li>
+            <div class="stats-grid">
+                <!-- Card 1: Incremento de Peso - Zoom + Pulse -->
+                <article class="stat-card cursor-zoom fade-in">
+                    <span class="card-badge">Peso</span>
+                    <span class="card-icon">⚖️</span>
+                    <h3>Incremento de Peso<br>(Ad Libitum)</h3>
+                    <div class="stat-value">532.4</div>
+                    <div class="stat-unit">gramos (g)</div>
+                    
+                    <div class="hidden-content">
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Ad Libitum</span>
+                                <span>532.4 g</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--bar-width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Convencional</span>
+                                <span>335.7 g</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill alt" style="--bar-width: 63%;"></div>
+                            </div>
+                        </div>
+                        <p class="hidden-note">Las truchas alimentadas ad libitum ganaron 58.5% más peso que las de alimentación convencional.</p>
+                    </div>
+                </article>
 
-            <li class="list-item">
-                <div class="item-icon">
-                    <span class="number">2</span>
-                    <div class="circle-bg"></div>
-                    <span class="emoji">🚧</span>
-                </div>
-                <div class="item-content">
-                    <h2 class="item-title">Sistema universitario excluyente</h2>
-                    <p class="item-desc">Las barreras no solo son sociales, sino estructurales. Los entornos físicos, los procesos administrativos y la rigidez institucional dificultan el acceso equitativo y hacen que la universidad sea poco inclusiva.</p>
-                </div>
-            </li>
+                <!-- Card 2: Incremento de Longitud - Crosshair + Shake -->
+                <article class="stat-card cursor-crosshair fade-in">
+                    <span class="card-badge">Talla</span>
+                    <span class="card-icon">📏</span>
+                    <h3>Incremento de Longitud<br>(Ad Libitum)</h3>
+                    <div class="stat-value">+13</div>
+                    <div class="stat-unit">centímetros (cm)</div>
+                    
+                    <div class="hidden-content">
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Crecimiento en talla</span>
+                                <span>13 cm</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--bar-width: 85%;"></div>
+                            </div>
+                        </div>
+                        <p class="hidden-note">El crecimiento en longitud con alimentación ad libitum fue significativamente superior durante la campaña de engorde.</p>
+                    </div>
+                </article>
 
-            <li class="list-item">
-                <div class="item-icon">
-                    <span class="number">3</span>
-                    <div class="circle-bg"></div>
-                    <span class="emoji">📋</span>
-                </div>
-                <div class="item-content">
-                    <h2 class="item-title">Sobrecarga en la autogestión</h2>
-                    <p class="item-desc">El sistema exige que los propios estudiantes identifiquen, soliciten y defiendan sus necesidades. Este proceso implica trámites complejos y constantes, añadiendo una carga adicional a su experiencia.</p>
-                </div>
-            </li>
+                <!-- Card 3: FCR - Grab + Rotate -->
+                <article class="stat-card cursor-grab fade-in">
+                    <span class="card-badge">Eficiencia</span>
+                    <span class="card-icon">🔄</span>
+                    <h3>Factor de Conversión<br>Alimenticia</h3>
+                    <div class="stat-value">0.83</div>
+                    <div class="stat-unit">kg alimento / kg carne (Convencional)</div>
+                    
+                    <div class="hidden-content">
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Convencional (Óptimo)</span>
+                                <span>0.83</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--bar-width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Ad Libitum</span>
+                                <span>1.02</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill alt" style="--bar-width: 55%;"></div>
+                            </div>
+                        </div>
+                        <p class="hidden-note">FCR de 0.83 indica excelente eficiencia. Valores menores a 1 son considerados óptimos en acuicultura.</p>
+                    </div>
+                </article>
 
-            <li class="list-item">
-                <div class="item-icon">
-                    <span class="number">4</span>
-                    <div class="circle-bg"></div>
-                    <span class="emoji">💔</span>
-                </div>
-                <div class="item-content">
-                    <h2 class="item-title">Impacto emocional del estigma</h2>
-                    <p class="item-desc">Pedir ayuda puede generar sentimientos de vergüenza, inferioridad o miedo a ser juzgado. Este costo emocional afecta la autoestima, la participación y la continuidad en los estudios.</p>
-                </div>
-            </li>
+                <!-- Card 4: SGR - Pointer + Gradient Sweep -->
+                <article class="stat-card cursor-pointer fade-in">
+                    <span class="card-badge">Crecimiento</span>
+                    <span class="card-icon">📈</span>
+                    <h3>Tasa de Crecimiento<br>Específica (SGR)</h3>
+                    <div class="stat-value">2.06</div>
+                    <div class="stat-unit">vs 1.66 (Convencional)</div>
+                    
+                    <div class="hidden-content">
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Ad Libitum</span>
+                                <span>2.06</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill" style="--bar-width: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="comparison-bar">
+                            <div class="bar-label">
+                                <span>Convencional</span>
+                                <span>1.66</span>
+                            </div>
+                            <div class="bar-track">
+                                <div class="bar-fill alt" style="--bar-width: 72%;"></div>
+                            </div>
+                        </div>
+                        <p class="hidden-note">Mayor crecimiento por unidad de tiempo en el método ad libitum. Diferencia de 24% en la TCE.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
 
-            <li class="list-item">
-                <div class="item-icon">
-                    <span class="number">5</span>
-                    <div class="circle-bg"></div>
-                    <span class="emoji">🤝</span>
+    <!-- ================================================================
+         SECCIÓN: GRÁFICO DE BARRAS COMPARATIVO
+         ================================================================ -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2>Comparación Visual de Resultados</h2>
+            <div class="comparison-container">
+                <div class="comparison-chart">
+                    <div class="chart-title">Incremento de Peso (gramos) - 90 días</div>
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar-item-header">
+                                <span class="label">Ad Libitum</span>
+                                <span class="value">532.4 g</span>
+                            </div>
+                            <div class="bar-visual">
+                                <div class="bar-visual-fill primary" style="--target-width: 100%;">532.4 g</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-item-header">
+                                <span class="label">Convencional</span>
+                                <span class="value">335.7 g</span>
+                            </div>
+                            <div class="bar-visual">
+                                <div class="bar-visual-fill" style="--target-width: 63%;">335.7 g</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comparison-legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #005F73, #0A9396);"></div>
+                            <span>Ad Libitum</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: linear-gradient(90deg, #0A9396, #94D2BD);"></div>
+                            <span>Convencional</span>
+                        </div>
+                    </div>
                 </div>
-                <div class="item-content">
-                    <h2 class="item-title">Resiliencia y acción colectiva</h2>
-                    <p class="item-desc">A pesar de las dificultades, muchos estudiantes desarrollan estrategias para adaptarse, perseveran y promueven cambios, creando redes de apoyo para mejorar la inclusión en la universidad.</p>
+
+                <div class="comparison-summary">
+                    <div class="summary-card">
+                        <h4>🔬 Factor de Condición (K)</h4>
+                        <p><strong>Convencional:</strong> 1.42 — Crecimiento normal y saludable.<br>
+                        <strong>Ad Libitum:</strong> 1.61 — Valor &gt; 1.5 indica posible sobrealimentación. Requiere monitoreo.</p>
+                    </div>
+                    <div class="summary-card">
+                        <h4>📊 Conclusión Clave</h4>
+                        <p>El método <strong>ad libitum</strong> produce un crecimiento superior en peso y talla. Sin embargo, el <strong>FCR más alto (1.02)</strong> y el <strong>K = 1.61</strong> sugieren que se debe ajustar la cantidad para optimizar la eficiencia alimenticia sin sobrealimentar.</p>
+                    </div>
                 </div>
-            </li>
+            </div>
+        </div>
+    </section>
 
-        </ol>
-    </main>
+    <!-- ================================================================
+         SECCIÓN: INDICADORES CLAVE (FCR / SGR / K)
+         ================================================================ -->
+    <section class="indicators-section">
+        <div class="container">
+            <h2>Indicadores Clave para Productores</h2>
+            <p class="section-desc">Herramientas fundamentales para optimizar el manejo del cultivo y mejorar la eficiencia productiva.</p>
+            
+            <div class="indicators-grid">
+                <article class="indicator-card fade-in">
+                    <div class="indicator-icon">🔄</div>
+                    <h3>FCR</h3>
+                    <p>Feed Conversion Ratio</p>
+                    <div class="indicator-value">0.83</div>
+                    <div class="indicator-comparison">
+                        Convencional: 0.83<br>Ad Libitum: 1.02<br>
+                        <small>Menor = Mejor eficiencia</small>
+                    </div>
+                </article>
 
-    <footer class="footer">
-        <p class="footer-source"><strong>Fuente:</strong> It's a symbolic violence: Autistic people's experiences of discrimination at universities in Australia – DOI: <a href="https://doi.org/10.1177/13623613231219744" target="_blank" rel="noopener noreferrer">10.1177/13623613231219744</a></p>
-        <p class="footer-author"><strong>Diseñado por:</strong> Diego Sebastian Salazar Bullon</p>
+                <article class="indicator-card fade-in">
+                    <div class="indicator-icon">📈</div>
+                    <h3>SGR / TCE</h3>
+                    <p>Tasa de Crecimiento Específico</p>
+                    <div class="indicator-value">2.06</div>
+                    <div class="indicator-comparison">
+                        Ad Libitum: 2.06<br>Convencional: 1.66<br>
+                        <small>Mayor = Más rápido crecimiento</small>
+                    </div>
+                </article>
+
+                <article class="indicator-card fade-in">
+                    <div class="indicator-icon">⚖️</div>
+                    <h3>K</h3>
+                    <p>Factor de Condición</p>
+                    <div class="indicator-value">1.42</div>
+                    <div class="indicator-comparison">
+                        Convencional: 1.42<br>Ad Libitum: 1.61<br>
+                        <small>Óptimo: 1.2 - 1.5</small>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         SECCIÓN: DIAGRAMA DE FLUJO
+         ================================================================ -->
+    <section class="flow-section">
+        <div class="container">
+            <h2>Proceso del Sistema de Alimentación</h2>
+            <div class="flow-diagram">
+                <div class="flow-step fade-in">
+                    <div class="step-number">1</div>
+                    <h4>Selección de Alimento</h4>
+                    <p>Balance proteico con harina de pescado y suplementos nutricionales según etapa de engorde.</p>
+                </div>
+                <div class="flow-arrow">⬇</div>
+                <div class="flow-step fade-in">
+                    <div class="step-number">2</div>
+                    <h4>Método de Alimentación</h4>
+                    <p>Distribución manual (convencional) o suministro continuo ilimitado (ad libitum).</p>
+                </div>
+                <div class="flow-arrow">⬇</div>
+                <div class="flow-step fade-in">
+                    <div class="step-number">3</div>
+                    <h4>Monitoreo del Crecimiento</h4>
+                    <p>Evaluación periódica de peso, talla y parámetros de salud cada 15-30 días.</p>
+                </div>
+                <div class="flow-arrow">⬇</div>
+                <div class="flow-step fade-in">
+                    <div class="step-number">4</div>
+                    <h4>Análisis de Eficiencia</h4>
+                    <p>Cálculo de FCR, SGR y K para ajustar el manejo y maximizar la productividad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="reference">
+                    <p><strong>Referencia Bibliográfica:</strong><br>
+                    Gomez Mulluni, Y. D. (2017). Crecimiento de trucha arco iris (Oncorhynchus mykiss) en jaulas flotantes en la etapa de engorde alimentadas ad libitum y convencionalmente, en Chucasuyo-Juli [Tesis de licenciatura, Universidad Nacional del Altiplano].</p>
+                </div>
+                <div class="designer">
+                    <p>🎨 Diseñado por: <strong>Diego Sebastian Salazar Bullon</strong></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Infografía interactiva generada para fines académicos y educativos | 2024</p>
+            </div>
+        </div>
     </footer>
+
+    <!-- ================================================================
+         SCRIPTS FUSIONADOS
+         ================================================================
+         Para usar archivos externos separados, descomenta la siguiente
+         línea y elimina todo el bloque <script>:
+         
+         <script src="js/script.js" defer></script>
+         
+         Asegúrate de que la carpeta 'js/' exista en la raíz del proyecto.
+         ================================================================ -->
+    <script>
+        /* =============================================================
+           JAVASCRIPT - INFOGRAFÍA INTERACTIVA TRUCHA ARCOÍRIS
+           ============================================================= */
+
+        (function() {
+            'use strict';
+
+            /* ---------------------------------------------------------
+               ANIMACIÓN DE ENTRADA AL HACER SCROLL (Fade In)
+               --------------------------------------------------------- */
+            const fadeElements = document.querySelectorAll('.fade-in');
+
+            const fadeObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        fadeObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            fadeElements.forEach(el => fadeObserver.observe(el));
+
+            /* ---------------------------------------------------------
+               ANIMACIÓN DE BARRAS DE GRÁFICO AL ENTRAR EN VISTA
+               --------------------------------------------------------- */
+            const barFills = document.querySelectorAll('.bar-visual-fill');
+
+            const barObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Pequeño retraso para efecto dramático
+                        setTimeout(() => {
+                            entry.target.classList.add('animate');
+                        }, 200);
+                        barObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            barFills.forEach(bar => barObserver.observe(bar));
+
+            /* ---------------------------------------------------------
+               CARGA DE DATOS EXTERNOS (SIMULADO)
+               =========================================================
+               Si deseas cargar datos desde un archivo externo (.json o
+               .csv), descomenta y adapta el siguiente código:
+               
+               // Ejemplo con archivo JSON externo:
+               async function cargarDatos() {
+                   try {
+                       const response = await fetch('data/datos.json');
+                       if (!response.ok) throw new Error('Error HTTP: ' + response.status);
+                       const datos = await response.json();
+                       actualizarTarjetas(datos);
+                   } catch (error) {
+                       console.warn('No se pudo cargar datos externos:', error);
+                       // Los datos embebidos se mantienen como fallback
+                   }
+               }
+               
+               // Ejemplo con archivo CSV (requiere parser):
+               async function cargarCSV() {
+                   try {
+                       const response = await fetch('data/datos.csv');
+                       const texto = await response.text();
+                       const filas = texto.split('\n').slice(1); // Ignorar header
+                       const datos = filas.map(fila => {
+                           const cols = fila.split(',');
+                           return { titulo: cols[0], valor: cols[1], unidad: cols[2] };
+                       });
+                       actualizarTarjetas(datos);
+                   } catch (error) {
+                       console.warn('No se pudo cargar CSV:', error);
+                   }
+               }
+               
+               // Llamar al cargar la página (no bloquea renderizado):
+               // document.addEventListener('DOMContentLoaded', cargarDatos);
+               --------------------------------------------------------- */
+
+            /* ---------------------------------------------------------
+               FUNCIÓN AUXILIAR: Actualizar tarjetas con datos externos
+               --------------------------------------------------------- */
+            function actualizarTarjetas(datos) {
+                const cards = document.querySelectorAll('.stat-card');
+                datos.forEach((dato, index) => {
+                    if (cards[index]) {
+                        const valueEl = cards[index].querySelector('.stat-value');
+                        const unitEl = cards[index].querySelector('.stat-unit');
+                        const titleEl = cards[index].querySelector('h3');
+                        if (valueEl) valueEl.textContent = dato.valor;
+                        if (unitEl) unitEl.textContent = dato.unidad || '';
+                        if (titleEl) titleEl.innerHTML = dato.titulo || titleEl.innerHTML;
+                    }
+                });
+            }
+
+            /* ---------------------------------------------------------
+               EFECTO PARALLAX SUAVE EN HEADER
+               --------------------------------------------------------- */
+            const header = document.querySelector('.main-header');
+            let ticking = false;
+
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const scrollY = window.scrollY;
+                        if (scrollY < 400) {
+                            header.style.backgroundPositionY = (scrollY * 0.3) + 'px';
+                        }
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+
+            /* --------------------------------------------------------
+               DETECCIÓN DE TOUCH PARA DISPOSITIVOS MÓVILES
+               Al hacer tap en una tarjeta, se alterna la clase 'hover'
+               para mostrar contenido oculto sin necesidad de cursor.
+               -------------------------------------------------------- */
+            const statCards = document.querySelectorAll('.stat-card');
+            
+            statCards.forEach(card => {
+                card.addEventListener('touchstart', (e) => {
+                    // Remover active de otras tarjetas
+                    statCards.forEach(c => {
+                        if (c !== card) c.classList.remove('mobile-active');
+                    });
+                    card.classList.toggle('mobile-active');
+                }, { passive: true });
+            });
+
+            // Cerrar tarjetas al tocar fuera
+            document.addEventListener('touchstart', (e) => {
+                if (!e.target.closest('.stat-card')) {
+                    statCards.forEach(c => c.classList.remove('mobile-active'));
+                }
+            }, { passive: true });
+
+            console.log('🐟 Infografía Trucha Arcoíris cargada correctamente. Interactúa con las tarjetas para revelar los datos.');
+        })();
+    </script>
+
+    <!-- Estilos adicionales para interacción móvil -->
+    <style>
+        @media (hover: none) {
+            .stat-card.mobile-active {
+                transform: scale(1.05) translateY(-8px);
+                box-shadow: var(--shadow-hover);
+            }
+            .stat-card.mobile-active::before {
+                opacity: 1;
+            }
+            .stat-card.mobile-active .hidden-content {
+                max-height: 300px;
+                opacity: 1;
+            }
+            .stat-card.mobile-active .bar-fill {
+                width: var(--bar-width, 70%);
+            }
+        }
+    </style>
 
 </body>
 </html>
